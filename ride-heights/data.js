@@ -25,7 +25,7 @@ window.RIDES = {
   "Disney California Adventure": [
    ["Luigi's Rollickin' Roadsters",32],["Mater's Junkyard Jamboree",32],["Radiator Springs Racers",40],
    ["Guardians of the Galaxy: Mission BREAKOUT!",40],["Soarin'",40],["Jumpin' Jellyfish",40],
-   ["Silly Symphony Swings",40,0,"48 in to ride a single swing alone"],["Grizzly River Run",42,0,"You'll get wet"],
+   ["Silly Symphony Swings",40,0,"48 in to ride a single swing alone"],["Grizzly River Run",42,0,"You'll get wet · Closing for refurbishment Jan 11, 2027, reopening date not announced yet"],
    ["Goofy's Sky School",42],["Incredicoaster",48]]
  }},
  uo: { name: "Universal Orlando", swap: "Child Swap", comp: true, parks: {
@@ -37,8 +37,8 @@ window.RIDES = {
    ["The Cat in the Hat",36],["The High in the Sky Seuss Trolley Train Ride!",36],["Flight of the Hippogriff",36],
    ["Skull Island: Reign of Kong",36],["Pteranodon Flyers",36,56,"Built for kids 36 to 56 in; taller adults ride only with a child"],
    ["The Amazing Adventures of Spider-Man",40],["Popeye & Bluto's Bilge-Rat Barges",42,0,"Closing for refurbishment Jan 9 to Feb 2, 2027",{from:"2027-01-09",to:"2027-02-02"}],
-   ["Jurassic Park River Adventure",42,0,"Closed for refurbishment, reopening Dec 17, 2026",{from:"2026-01-05",to:"2026-12-16"}],
-   ["Dudley Do-Right's Ripsaw Falls",44],["Harry Potter and the Forbidden Journey",48,0,"Closing for refurbishment Feb 8 to 19, 2027",{from:"2027-02-08",to:"2027-02-19"}],
+   ["Jurassic Park River Adventure",42,0,"Closed for refurbishment, reopening Jan 27, 2027",{from:"2026-01-05",to:"2027-01-26"}],
+   ["Dudley Do-Right's Ripsaw Falls",44,0,"Closing for refurbishment Jan 4 to 8, 2027",{from:"2027-01-04",to:"2027-01-08"}],["Harry Potter and the Forbidden Journey",48,0,"Closing for refurbishment Feb 8 to 19, 2027",{from:"2027-02-08",to:"2027-02-19"}],
    ["Hagrid's Magical Creatures Motorbike Adventure",48],["Jurassic World VelociCoaster",51],
    ["Doctor Doom's Fearfall",52],["The Incredible Hulk Coaster",54]],
   "Epic Universe": [
