@@ -1,7 +1,12 @@
 name: Update wait times
+# GitHub only runs scheduled jobs when it has spare capacity, so a plain
+# "every 15 minutes" schedule was getting dropped to 2 or 3 runs a day.
+# Fix: each run stays alive for about 5 hours 40 minutes and refreshes the
+# data every 10 minutes by itself. The hourly schedule just makes sure a new
+# run is waiting (the concurrency group queues it) when the current one ends.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,18 +16,23 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch wait times from Queue-Times.com
-        run: python3 scripts/fetch_waits.py
-      - name: Save
-        if: always()
+      - name: Fetch wait times every 10 minutes (Queue-Times.com)
         run: |
           git config user.name "SSW wait-times bot"
           git config user.email "actions@users.noreply.github.com"
-          git add wait-times/data
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -q -m "Update wait times"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
-          exit 1
+          end=$((SECONDS + 340 * 60))
+          while :; do
+            python3 scripts/fetch_waits.py || echo "Fetch failed, trying again next round"
+            git add wait-times/data
+            if git diff --cached --quiet; then
+              echo "No changes"
+            else
+              git commit -q -m "Update wait times"
+              for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            fi
+            [ $((SECONDS + 600)) -ge $end ] && break
+            sleep 600
+          done

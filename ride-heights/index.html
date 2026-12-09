@@ -52,6 +52,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-o
 .cta{background:var(--mint-soft);border-radius:12px;padding:14px;font-size:15px;margin-top:12px}
 .cta a{color:var(--teal);font-weight:700}
 .foot{color:var(--muted);font-size:12px;margin-top:16px}
+@media (max-width:480px){.wrap{padding:16px 12px 20px}.ride{padding:8px 12px;gap:8px}.badge{min-width:74px;font-size:11px;padding:2px 7px}.rmeta{font-size:12.5px;line-height:1.4}.tip,.cta{font-size:14px;padding:12px}.summary{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -203,8 +204,9 @@ window.RIDES = {
         }
         const info = el("div");
         info.appendChild(el("div","rname", name));
-        let meta = "Minimum " + min + " in (" + Math.round(min * 2.54) + " cm)" + (max ? ", maximum " + max + " in" : "");
-        if (cls === "no") { const go = min - h; meta += " · " + fmt(go) + " in to go"; }
+        const minCm = Math.ceil(min * 2.54 - 1e-9);
+        let meta = "Minimum " + min + " in (" + minCm + " cm)" + (max ? ", maximum " + max + " in" : "");
+        if (cls === "no") { meta += " · " + (unit === "cm" ? Math.max(1, Math.ceil(minCm - hv - 1e-9)) + " cm to go" : (Math.ceil((min - h) * 2 - 1e-9) / 2) + " in to go"); }
         if (cls === "with" && d.comp && h < 48 && !(max && h > max)) meta += " · riders under 48 in need a companion 14 or older";
         if (note) meta += " · " + note;
         info.appendChild(el("div","rmeta", meta));
@@ -213,11 +215,12 @@ window.RIDES = {
       });
       total += parkTotal; can += parkCan;
       const h2 = el("summary"); h2.appendChild(document.createTextNode(p)); h2.appendChild(el("small", null, parkCan + " of " + parkTotal + " rides"));
+      box.addEventListener("toggle", () => { if (box.open) out.querySelectorAll("details.park").forEach(x => { if (x !== box) x.open = false; }); });
       box.append(h2, list);
       parks.appendChild(box);
     });
     const sum = el("p","summary");
-    sum.append("At ", el("b", null, fmt(h) + " in"), ", your child can ride " + can + " of " + total + " rides with a height requirement at " + d.name + ".");
+    sum.append("At ", el("b", null, unit === "cm" ? hv + " cm" : fmt(h) + " in"), unit === "cm" ? " (" + (Math.round(h * 10) / 10) + " in)" : "", ", your child can ride " + can + " of " + total + " rides with a height requirement at " + d.name + ".");
     out.appendChild(sum);
     out.appendChild(parks);
     const tip = el("div","tip");

@@ -117,6 +117,16 @@
             transform: translateY(-2px);
         }
 
+        .calc-err {
+            color: #b4442f;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .calc-err[hidden] {
+            display: none;
+        }
+
         .results {
             display: none;
         }
@@ -331,12 +341,13 @@
             </div>
 
             <button class="calculate-btn" onclick="calculateDates()">Calculate My Dates</button>
+            <div id="calcErr" class="calc-err" role="alert" hidden></div>
         </div>
 
         <div class="results" id="results">
             <div class="countdown">
                 <span class="countdown-number" id="daysUntil">0</span>
-                <div class="countdown-text">Days Until Your Disney Cruise!</div>
+                <div class="countdown-text" id="countdownText">Days Until Your Disney Cruise!</div>
                 <div class="sail-date" id="sailDateDisplay">Setting sail on</div>
             </div>
 
@@ -347,7 +358,7 @@
             <div class="tips-box">
                 <h3>💡 Planning Tips</h3>
                 <div class="tip-item">
-                    <strong>Final Payment:</strong> Must be paid in full by 11:59 PM EST to avoid cancellation.
+                    <strong>Final Payment:</strong> Must be paid in full by 11:59 PM Eastern to avoid cancellation.
                 </div>
                 <div class="tip-item">
                     <strong>Online Check-in:</strong> Complete as soon as it opens to select your Port Arrival Time and upload required documents.
@@ -418,8 +429,16 @@
             const castawayStatus = document.getElementById('castawayStatus').value;
             const cruiseLength = document.getElementById('cruiseLength').value;
 
+            const errBox = document.getElementById('calcErr');
+            const showErr = msg => {
+                errBox.textContent = msg;
+                errBox.hidden = false;
+                document.getElementById('results').classList.remove('show');
+            };
+            errBox.hidden = true;
+
             if (!sailDateInput || !castawayStatus || !cruiseLength) {
-                alert('Please fill in all fields');
+                showErr('Please pick your sail date, your status, and your cruise length.');
                 return;
             }
 
@@ -431,7 +450,11 @@
             today.setHours(0, 0, 0, 0);
 
             // Calculate days until cruise
-            const daysUntil = Math.ceil((sailDate - today) / (1000 * 60 * 60 * 24));
+            const daysUntil = Math.round((sailDate - today) / (1000 * 60 * 60 * 24));
+            if (daysUntil < 0) {
+                showErr('That sail date has already passed. Pick an upcoming sail date to see your booking dates.');
+                return;
+            }
 
             // Status-based days
             const statusDays = {
@@ -458,6 +481,10 @@
 
             // Display countdown
             document.getElementById('daysUntil').textContent = daysUntil;
+            document.getElementById('countdownText').textContent = daysUntil === 0 ? 'Today is the day! Bon voyage!' : (daysUntil === 1 ? 'Day Until Your Disney Cruise!' : 'Days Until Your Disney Cruise!');
+            const passed = d => d < today ? ' · already passed' : '';
+            const actNote = castawayStatus === 'concierge' ? '. Book through Shoreside Concierge (online booking opens at 123 days)' : '';
+            const payFirst = status.activities > finalPaymentDays ? '<div class="date-box-context">Pay in full before this date so your window opens on time.</div>' : '';
             document.getElementById('sailDateDisplay').textContent = `Setting sail on ${formatDate(sailDate)}`;
 
             // Create date boxes
@@ -465,25 +492,26 @@
                 <div class="date-box">
                     <div class="date-box-title">Final Payment Due</div>
                     <div class="date-box-date">${formatDate(dates.finalPayment)}</div>
-                    <div class="date-box-context">${finalPaymentDays} days before sailing</div>
+                    <div class="date-box-context">${finalPaymentDays} days before sailing${passed(dates.finalPayment)}</div>
                 </div>
 
                 <div class="date-box">
                     <div class="date-box-title">Online Check-in Opens</div>
                     <div class="date-box-date">${formatDate(dates.checkin)}</div>
-                    <div class="date-box-context">${status.checkin} days before sailing (Midnight EST)</div>
+                    <div class="date-box-context">${status.checkin} days before sailing (midnight Eastern)${passed(dates.checkin)}</div>
                 </div>
 
                 <div class="date-box">
                     <div class="date-box-title">Activity Booking Opens</div>
                     <div class="date-box-date">${formatDate(dates.activities)}</div>
-                    <div class="date-box-context">${status.activities} days before sailing (Midnight EST)</div>
+                    <div class="date-box-context">${status.activities} days before sailing (midnight Eastern)${actNote}${passed(dates.activities)}</div>
+                    ${payFirst}
                 </div>
 
                 <div class="date-box">
                     <div class="date-box-title">Character Greeting Booking</div>
                     <div class="date-box-date">${formatDate(dates.characterGreeting)}</div>
-                    <div class="date-box-context">30 days before sailing</div>
+                    <div class="date-box-context">30 days before sailing for Royal Gathering, once paid in full (on Disney Adventure, book onboard)${passed(dates.characterGreeting)}</div>
                 </div>
             `;
 
@@ -525,7 +553,11 @@
         }
 
         // Set minimum date to today
-        document.getElementById('sailDate').min = new Date().toISOString().split('T')[0];
+        (function () {
+            const n = new Date();
+            const p = x => String(x).padStart(2, '0');
+            document.getElementById('sailDate').min = n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate());
+        })();
     </script>
 </body>
 </html>

@@ -170,10 +170,11 @@ th{background:var(--mint-soft);font-size:13px;text-transform:uppercase;letter-sp
 
   $("f").addEventListener("submit", e => {
     e.preventDefault();
-    const err = $("err"); err.hidden = true;
+    const err = $("err"); err.hidden = true; $("out").hidden = true;
     const ci = parse($("checkin").value);
     const nights = Math.max(1, Math.min(30, parseInt($("nights").value, 10) || 0));
     if (!ci){ err.textContent = "Pick your check-in date to see your booking dates."; err.hidden = false; return; }
+    if (daysUntil(ci) < 0){ err.textContent = "That check-in date has already passed. Pick an upcoming check-in date to see your booking dates."; err.hidden = false; return; }
     const dest = document.querySelector('input[name="dest"]:checked').value;
     const resort = dest === "wdw" && document.querySelector('input[name="resort"]:checked').value === "yes";
     const tz = dest === "wdw" ? "6:00 a.m. Eastern" : "6:00 a.m. Pacific";
@@ -184,7 +185,9 @@ th{background:var(--mint-soft);font-size:13px;text-transform:uppercase;letter-sp
     const big = el("div","big");
     big.appendChild(el("div","eyebrow","Your first booking day"));
     big.appendChild(el("div","date", fmtLong(open)));
-    big.appendChild(el("p",null,"Reservations open at " + tz + " (" + when(open) + ")."));
+    big.appendChild(el("p",null, daysUntil(open) < 0
+      ? "Your booking window is already open, so you can book now (reservations open at " + tz + " each morning)."
+      : "Reservations open at " + tz + " (" + when(open) + ")."));
     if (resort){
       const covered = Math.min(days, PLUS);
       big.appendChild(el("p",null,"Because you're staying at a Disney Resort hotel, you can book dining for the first " + covered + " days of your stay that morning, all at once."));
