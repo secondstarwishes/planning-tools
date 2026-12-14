@@ -44,7 +44,7 @@ window.RIDES = {
   "Epic Universe": [
    ["Yoshi's Adventure",34],["Mario Kart: Bowser's Challenge",40],["Mine-Cart Madness",40],
    ["Harry Potter and the Battle at the Ministry",40],["Hiccup's Wing Gliders",40],["Curse of the Werewolf",40],
-   ["Stardust Racers",48],["Dragon Racer's Rally",48],["Monsters Unchained: The Frankenstein Experiment",48,0,"Closing for refurbishment Dec 11 to 15, 2026",{from:"2026-12-11",to:"2026-12-15"}]]
+   ["Stardust Racers",48],["Dragon Racer's Rally",48],["Monsters Unchained: The Frankenstein Experiment",48]]
  }},
  ush: { name: "Universal Studios Hollywood", swap: "Child Switch", comp: true, parks: {
   "Universal Studios Hollywood": [
