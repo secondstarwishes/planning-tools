@@ -21,7 +21,7 @@ window.RIDES = {
    ["Autopia",32,0,"54 in to drive alone · Closing in early 2027 to switch to electric cars, exact dates not announced yet"],["Chip 'n' Dale's GADGETcoaster",35],
    ["Millennium Falcon: Smugglers Run",38],["Big Thunder Mountain Railroad",40],["Space Mountain",40],
    ["Tiana's Bayou Adventure",40,0,"Log flume, you'll get wet"],["Star Wars: Rise of the Resistance",40],["Star Tours",40],
-   ["Matterhorn Bobsleds",42],["Indiana Jones Adventure",46,0,"Reopened Oct 23, 2026 after refurbishment"]],
+   ["Matterhorn Bobsleds",42,0,"Closing for refurbishment Feb 8, 2027, reopening date not announced yet"],["Indiana Jones Adventure",46,0,"Reopened Oct 23, 2026 after refurbishment"]],
   "Disney California Adventure": [
    ["Luigi's Rollickin' Roadsters",32],["Mater's Junkyard Jamboree",32],["Radiator Springs Racers",40],
    ["Guardians of the Galaxy: Mission BREAKOUT!",40],["Soarin'",40],["Jumpin' Jellyfish",40],
